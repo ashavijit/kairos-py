@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+.local/
+.uv-cache/
+.uv-python/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+coverage.xml
+.coverage

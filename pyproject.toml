@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kairos-py"
+version = "0.1.0"
+description = "Enterprise application framework for Python."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Kairos Contributors" }
+]
+maintainers = [
+  { name = "Kairos Maintainers" }
+]
+keywords = ["framework", "enterprise", "dependency-injection", "asgi", "radix-router"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/kairos-framework/kairos-py"
+Documentation = "https://github.com/kairos-framework/kairos-py/tree/main/docs"
+Issues = "https://github.com/kairos-framework/kairos-py/issues"
+Changelog = "https://github.com/kairos-framework/kairos-py/blob/main/CHANGELOG.md"
+Source = "https://github.com/kairos-framework/kairos-py"
+
+[project.scripts]
+kai = "kairos.cli.app:main"
+kairos = "kairos.cli.app:main"
+
+[project.optional-dependencies]
+http = [
+  "starlette>=0.37",
+  "uvicorn>=0.30"
+]
+data = [
+  "sqlalchemy>=2.0"
+]
+observability = [
+  "opentelemetry-api>=1.25"
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.5",
+  "pyright>=1.1.370"
+]
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kairos"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [
+  ".local",
+  ".pytest_cache",
+  ".ruff_cache",
+  ".uv-cache",
+  ".uv-python",
+  ".venv",
+  "__pycache__",
+  "build",
+  "dist"
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ANN", "N", "S", "RUF"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"src/kairos/modules/decorators.py" = ["N802"]
+"src/kairos/http/decorators.py" = ["N802"]
+"src/kairos/http/errors.py" = ["N818"]
+"src/kairos/auth/oidc.py" = ["S310"]
+"tests/**/*.py" = ["S101", "S106"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
